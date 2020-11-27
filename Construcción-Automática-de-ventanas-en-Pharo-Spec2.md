@@ -6,7 +6,7 @@ Materia: Orientación a Objetos 2
 
 Profesores: Federico Balaguer , Alejandra Garrido, Alejandro Fernández, Gustavo Rossi.
  
-Alumno: Gastón Ginestet , Legajo:13985/4
+Alumno: Gastón Ginestet 
 
 ## Resumen
  
