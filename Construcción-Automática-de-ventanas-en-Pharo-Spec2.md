@@ -1,11 +1,13 @@
-# Proyecto de Orientación a Objetos 2
- 
-## Título: Construcción Automática de ventanas en Pharo/Spec2 
+ #  Construcción Automática de ventanas en Pharo/Spec2 
+
+Facultad de Informática  - Universidad Nacional de La Plata
+
+Materia: Orientación a Objetos 2
 
 Profesores: Federico Balaguer , Alejandra Garrido, Alejandro Fernández, Gustavo Rossi.
  
 Alumno: Gastón Ginestet , Legajo:13985/4
- 
+
 ### Resumen
  
 En Pharo existe un framework para construir ventanas que se llama Spec2 (es la evoulucion de Spec1). Con ese framework se están implementando todas las herrramientas de programacion dentro de Pharo 9 (en desarrollo).
