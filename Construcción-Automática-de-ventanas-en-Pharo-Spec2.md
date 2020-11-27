@@ -9,13 +9,16 @@ Alumno: Gastón Ginestet , Legajo:13985/4
 ### Resumen
  
 En Pharo existe un framework para construir ventanas que se llama Spec2 (es la evoulucion de Spec1). Con ese framework se están implementando todas las herrramientas de programacion dentro de Pharo 9 (en desarrollo).
-En Spec2 (como en Spec1) no hay un editor de ventanas sino que se especifican con metodos de clase que construyen la vista. Por lo tanto , realizar una herramienta visual de especificacion de ventanas es un trabajo duro y tedioso y sobre todo más sabiendo que existen editores muy buenos como por ejemplo QtDesigner o WxSmith (que es parte de Code::Blocks), también hay otras aplicaciones para dibujar "wire frames". Estas herramientas suelen guardar/exportar las espcificaciones como archivos xml o json.
+
+En [Spec 2](http://files.pharo.org/conferences/2019PharoDays/02%20Spec.pdf) (como en Spec1) no hay un editor de ventanas sino que se especifican con metodos de clase que construyen la vista. Por lo tanto , realizar una herramienta visual de especificacion de ventanas es un trabajo duro y tedioso y sobre todo más sabiendo que existen editores muy buenos como por ejemplo [Qt Designer](https://build-system.fman.io/qt-designer-download) o [WxSmith](http://wiki.codeblocks.org/index.php/WxSmith_tutorials) (que es parte de Code::Blocks), también hay otras aplicaciones para dibujar "wire frames".
+
+Estas herramientas suelen guardar/exportar las espcificaciones como archivos xml o json.
  
-En este proyecto consiste en desarrollar en PharoSmalltalk una herramienta que lea el diseño de ventanas (xml o json) y genere el código necesario para mostrarlo con Spec2. 
+En este proyecto consiste en desarrollar en PharoSmalltalk una herramienta que lea el diseño de ventanas (XML o JSON) y genere el código necesario para mostrarlo con Spec2. 
 
 ### Tareas realizadas
 
-Para leer el diseño de la ventana exportado por QTDesigner utilizo XMLDOMParser
+Para leer el diseño de la ventana exportado por QTDesigner utilizo `XMLDOMParser`
 ``` smalltalk
 XMLDOMParser parseFileNamed: 'C:\...\Ejemplos QT Designer/TreeAndList.ui'.
 ```
@@ -27,9 +30,9 @@ Entonces como primer objetivo que me propuse fue poder reconocer las clases de l
 
 Ejemplo al visualizar un archivo generado por QTDesigner
 
-Motivación para el primer objetivo:
+#### Motivación para el primer objetivo:
 De alguna forma necesito recorrer todos los nodos y poder crear las clases correspondientes con sus diferentes valores. 
-Entonces con el patrón Visitor de Erich Gamma, Richard Held, Ralph Johnson y John Vlissides creé una jerarquía de clases “Nodo” en mi caso es QWidget ,donde al recorrer cada elemento del xml pueda entender como crear el elemento , y creé una clase visitante que recorre cada elemento denominada QVisitor.
+Entonces con el patrón Visitor de Erich Gamma, Richard Held, Ralph Johnson y John Vlissides creé una jerarquía de clases “Nodo” en mi caso es `QWidget` ,donde al recorrer cada elemento del xml pueda entender como crear el elemento , y creé una clase visitante que recorre cada elemento denominada `QVisitor`.
 
 Ejemplo
 ``` smalltalk
@@ -47,7 +50,7 @@ Muestra los elementos creados.
 
 Como segundo objetivo y a continuación cuento la motivación, fue que en base a los elementos creados , poder mostrarlos en Spec. 
 
-Motivación para el segundo objetivo:
+#### Motivación para el segundo objetivo:
 Bien , ahora que tengo los elementos y sus propiedades de alguna forma quiero dibujarlo o construir de una forma compatible con Spec 2 y visualizarlo en Pharo.
 
 ![image](https://user-images.githubusercontent.com/34010465/100464712-d9b5a380-30ac-11eb-9eb6-0aa7a2d303d8.png)
@@ -57,12 +60,65 @@ Desde QTDesigner a Spec 2 , como tendría que visualizarse
 
 
 Entonces gracias al patrón Builder
-De esa clase QWidget y cada subclase que hereda cada uno tiene su diferente forma de representarse en Spec 2 como si fuera un objeto que hereda de SpPresenter y el objeto que  antes actuaba de visitante , ahora dirige la construcción . Concatenando strings logré crear cada uno de los elementos correspondientes.
+De esa clase `QWidget` y cada subclase que hereda cada uno tiene su diferente forma de representarse en Spec 2 como si fuera un objeto que hereda de `SpPresenter` y el objeto que  antes actuaba de visitante , ahora dirige la construcción . Concatenando strings logré crear cada uno de los elementos correspondientes.
 
 > Aclaración: Como Spec 2 sigue en desarrollo , no se pudo poder ubicar bien los elementos.
 
 En este [video](https://www.youtube.com/watch?v=KWZQ9VLBwdQ&feature=youtu.be&ab_channel=Gast%C3%B3nGinestet) se muestra el resultado buscado.
 
+
+Como se puede apreciar en el video se crea un paquete nuevo en Pharo que se llama `QWidget-Build` donde contiene la clase `SpWidgetTreeAndList` (el nombre puede variar segun el nombre que tenga la ventana principal , en este caso el nombre de la ventana principal es `TreeAndList` y se le agrega antes `SpWidget` .
+Esta clase hereda de `SpPresenter` y por cada widget que contenga, crea su respectiva variable de instancia
+`'treeView listView addButton removeButton '` . 
+Después se crean dos métodos de instancia que necesita Spec 2 para poder dibujar la ventana: `InitializePresenters` y `InitializeWindow:`
+
+``` smalltalk
+initializePresenters
+	treeView := self newTreeTable.
+	listView := self newList.
+	addButton := self newButton label: #addButton.
+	removeButton := self newButton label: #removeButton.
+```
+Este método inicializa todos los widgets correspondientes a como sería en Spec 2.
+
+``` smalltalk
+initializeWindow: aWindowPresenter
+	aWindowPresenter
+		title: #TreeAndList;
+		initialExtent: 465 @ 300.
+```
+Este método inicializa la ventana donde en `initialExtent: 465 @ 300.` equivale a lo que sería el ancho y la altura de la ventana principal
+
+
+Y un método de clase llamado `defaultSpec` que es esencial para la creación de la ventana .
+``` smalltalk
+defaultSpec
+	^ SpBoxLayout newHorizontal
+		add: #treeView
+			withConstraints: [ :c | 
+			c width: 161.
+			c height: 281 ];
+		add: #listView
+			withConstraints: [ :c | 
+			c width: 161.
+			c height: 281 ];
+		add: #addButton
+			withConstraints: [ :c | 
+			c width: 88.
+			c height: 34 ];
+		add: #removeButton
+			withConstraints: [ :c | 
+			c width: 88.
+			c height: 34 ];
+		yourself.
+```
+Se puede observar que el ancho y la altura se pueden replicar pero lo que faltaría para hacer cuando termine de desarrollarse Spec 2 es la posición de cada elemento con X e Y
+
+``` smalltalk
+SpWidgetTreeAndList new openWithSpec.
+```
+
+#### Motivación para el tercer objetivo:
 Después de haber corregido errores y detalles, fui agregando más elementos hasta que se presentó una nueva y última dificultad: 
 Qué pasa con los elementos que se representan en QTDesigner pero no en Spec 2?
 
@@ -78,16 +134,25 @@ Acá vemos que debajo del RadioButton se encuentra un “ToolButton”
 Vemos como queda en Spec 2..
 
 ![image](https://user-images.githubusercontent.com/34010465/100465169-9f003b00-30ad-11eb-9fa4-3875a7745881.png)
-
-
 > Aclaración: Como Spec 2 sigue en desarrollo , no se pudo poder ubicar bien los elementos.
 
+En initializePresenters se representa "ToolButton" de esta forma
 
-Por último se armó un repositorio público en Github y dejé armado un Baseline para el que requiera hacer pruebas con opción de poder descargar ejemplos para analizar.
+``` smalltalk
+	toolButton := self newButton
+		disable;
+		label: #null
+```
+
+Por último se armó un repositorio público en  [Github](https://github.com/gastonginestet/QWidget-Parser) y dejé armado un Baseline y un Readme para el que requiera hacer pruebas con opción también de poder descargar ejemplos para analizar.
+> Para poder descargar alguno de los ejemplos en el Readme , haga click derecho y click en "Guardar enlace como.." , elegís el destino para guardarlo y ya podes utilizarlo cuando instales el proyecto en Pharo.
 
 
 ### Conclusiones
 A pesar de las complicacion de que en Spec 2 todavía sigue en desarrollo y muchas cosas no están terminadas se pudo lograr con los objetivos planteados. Me quedará pendiente continuar con el trabajo y poder ir acomodando los detalles que se plantearon.
+
 Poder trabajar con ventanas y entender como funcionan fue una experiencia muy gratificante ya que pude aprender mucho sobre Pharo en general y poder comprender más acerca de la importancia en haber trabajado con esto. 
-Lo mismo aplicado para los conceptos aprendidos en esta materia. Poder entender acerca de lo que es un Framework (Spec 2) , poder estudiar y aplicar los patrones y poder refactorizar el código dejándolo un poco más claro y más legible.  
+
+Lo mismo aplicado para los conceptos aprendidos en esta materia. Poder entender acerca de lo que es un Framework (Spec 2) , poder estudiar y aplicar los patrones y poder refactorizar el código dejándolo un poco más claro y más legible.
+  
 No quiero dejar de mencionar lo importante que es trabajar en un proyecto por mi cuenta, estoy agradecido por la oportunidad que me dieron y poder haber desarrollado en algo que me interesa para una materia. 
