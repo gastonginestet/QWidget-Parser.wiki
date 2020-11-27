@@ -10,22 +10,22 @@ Alumno: Gastón Ginestet
 
 ## Resumen
  
-En Pharo existe un framework para construir ventanas que se llama Spec2 (es la evoulucion de Spec1). Con ese framework se están implementando todas las herrramientas de programacion dentro de Pharo 9 (en desarrollo).
+En Pharo existe un framework para construir ventanas que se llama Spec2 (es la evolución de Spec1). Con este framework se están implementando todas las herramientas de programación dentro de Pharo 9 (en desarrollo).
 
-En [Spec 2](http://files.pharo.org/conferences/2019PharoDays/02%20Spec.pdf) (como en Spec1) no hay un editor de ventanas sino que se especifican con metodos de clase que construyen la vista. Por lo tanto , realizar una herramienta visual de especificacion de ventanas es un trabajo duro y tedioso y sobre todo más sabiendo que existen editores muy buenos como por ejemplo [Qt Designer](https://build-system.fman.io/qt-designer-download) o [WxSmith](http://wiki.codeblocks.org/index.php/WxSmith_tutorials) (que es parte de Code::Blocks), también hay otras aplicaciones para dibujar "wire frames".
+En [Spec 2](http://files.pharo.org/conferences/2019PharoDays/02%20Spec.pdf) (como en Spec1) no hay un editor de ventanas sino que se especifican con métodos de clase que construyen la vista. Por lo tanto , realizar una herramienta visual de especificacion de ventanas es un trabajo duro y tedioso y sobre todo más sabiendo que existen editores muy buenos como por ejemplo [Qt Designer](https://build-system.fman.io/qt-designer-download) o [WxSmith](http://wiki.codeblocks.org/index.php/WxSmith_tutorials) (que es parte de Code::Blocks), también hay otras aplicaciones para dibujar "wire frames".
 
-Estas herramientas suelen guardar/exportar las espcificaciones como archivos xml o json.
+Estas herramientas suelen guardar/exportar las especificaciones como archivos xml o json.
  
-En este proyecto consiste en desarrollar en PharoSmalltalk una herramienta que lea el diseño de ventanas (XML o JSON) y genere el código necesario para mostrarlo con Spec2. 
+En este proyecto consiste en desarrollar en Pharo Smalltalk una herramienta que lea el diseño de ventanas (XML o JSON) y genere el código necesario para mostrarlo con Spec2. 
 
 ## Tareas realizadas
 
-Para leer el diseño de la ventana exportado por QTDesigner utilizo `XMLDOMParser`
+Para leer el diseño de la ventana exportado por QTDesigner se utiliza `XMLDOMParser`
 ``` smalltalk
 XMLDOMParser parseFileNamed: 'C:\...\Ejemplos QT Designer/TreeAndList.ui'.
 ```
 
-Entonces como primer objetivo que me propuse fue poder reconocer las clases de los elementos en los que tenía que crearlos en Spec.
+Entonces el primer objetivo que me propuse fue poder reconocer las clases de los elementos en los que tenía que crearlos en Spec.
 
 ![image](https://user-images.githubusercontent.com/34010465/100464479-70ce2b80-30ac-11eb-9cb3-aab4a85bf090.png)
 
@@ -53,7 +53,7 @@ Muestra los elementos creados.
 Como segundo objetivo y a continuación cuento la motivación, fue que en base a los elementos creados , poder mostrarlos en Spec. 
 
 #### Motivación para el segundo objetivo:
-Bien , ahora que tengo los elementos y sus propiedades de alguna forma quiero dibujarlo o construir de una forma compatible con Spec 2 y visualizarlo en Pharo.
+Bien , ahora que tengo los elementos y sus propiedades de alguna forma quiero dibujar o construir de una forma compatible con Spec 2 y visualizarlo en Pharo.
 
 ![image](https://user-images.githubusercontent.com/34010465/100464712-d9b5a380-30ac-11eb-9eb6-0aa7a2d303d8.png)
 
@@ -64,12 +64,12 @@ Desde QTDesigner a Spec 2 , como tendría que visualizarse
 Entonces gracias al patrón Builder
 De esa clase `QWidget` y cada subclase que hereda cada uno tiene su diferente forma de representarse en Spec 2 como si fuera un objeto que hereda de `SpPresenter` y el objeto que  antes actuaba de visitante , ahora dirige la construcción . Concatenando strings logré crear cada uno de los elementos correspondientes.
 
-> Aclaración: Como Spec 2 sigue en desarrollo , no se pudo poder ubicar bien los elementos.
+> Aclaración: Como Spec 2 sigue en desarrollo , no se pudo ubicar bien los elementos.
 
 En este [video](https://www.youtube.com/watch?v=KWZQ9VLBwdQ&feature=youtu.be&ab_channel=Gast%C3%B3nGinestet) se muestra el resultado buscado.
 
 
-Como se puede apreciar en el video se crea un paquete nuevo en Pharo que se llama `QWidget-Build` donde contiene la clase `SpWidgetTreeAndList` (el nombre puede variar segun el nombre que tenga la ventana principal , en este caso el nombre de la ventana principal es `TreeAndList` y se le agrega antes `SpWidget` .
+Como se puede apreciar en el video se crea un paquete nuevo en Pharo que se llama `QWidget-Build` donde contiene la clase `SpWidgetTreeAndList` (el nombre puede variar según el nombre que tenga la ventana principal , en este caso el nombre de la ventana principal es `TreeAndList` y se le agrega antes `SpWidget` .
 Esta clase hereda de `SpPresenter` y por cada widget que contenga, crea su respectiva variable de instancia
 `'treeView listView addButton removeButton '` . 
 Después se crean dos métodos de instancia que necesita Spec 2 para poder dibujar la ventana: `InitializePresenters` y `InitializeWindow:`
@@ -122,7 +122,7 @@ SpWidgetTreeAndList new openWithSpec.
 
 #### Motivación para el tercer objetivo:
 Después de haber corregido errores y detalles, fui agregando más elementos hasta que se presentó una nueva y última dificultad: 
-Qué pasa con los elementos que se representan en QTDesigner pero no en Spec 2?
+¿Qué pasaría con los elementos que se representan en QTDesigner pero no en Spec 2?
 
 Gracias al patrón NullObject (de Johnson y Wolff) , todos los elementos que están en QTDesigner por ejemplo y no en Spec 2 van a poder visualizarse como NullWidget
 
@@ -136,7 +136,7 @@ Acá vemos que debajo del RadioButton se encuentra un “ToolButton”
 Vemos como queda en Spec 2..
 
 ![image](https://user-images.githubusercontent.com/34010465/100465169-9f003b00-30ad-11eb-9fa4-3875a7745881.png)
-> Aclaración: Como Spec 2 sigue en desarrollo , no se pudo poder ubicar bien los elementos.
+> Aclaración: Como Spec 2 sigue en desarrollo , no se pudo ubicar bien los elementos.
 
 En initializePresenters se representa "ToolButton" de esta forma
 
@@ -151,7 +151,7 @@ Por último se armó un repositorio público en  [Github](https://github.com/gas
 
 
 ## Conclusiones
-A pesar de las complicacion de que en Spec 2 todavía sigue en desarrollo y muchas cosas no están terminadas se pudo lograr con los objetivos planteados. Me quedará pendiente continuar con el trabajo y poder ir acomodando los detalles que se plantearon.
+A pesar del inconveniente de que en Spec 2 todavía sigue en desarrollo y muchas cosas no están terminadas se pudo lograr con los objetivos planteados. Me quedará pendiente continuar con el trabajo y poder ir acomodando los detalles que se plantearon.
 
 Poder trabajar con ventanas y entender como funcionan fue una experiencia muy gratificante ya que pude aprender mucho sobre Pharo en general y poder comprender más acerca de la importancia en haber trabajado con esto. 
 
