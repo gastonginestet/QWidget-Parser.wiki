@@ -8,7 +8,7 @@ Profesores: Federico Balaguer , Alejandra Garrido, Alejandro Fernández, Gustavo
  
 Alumno: Gastón Ginestet , Legajo:13985/4
 
-### Resumen
+## Resumen
  
 En Pharo existe un framework para construir ventanas que se llama Spec2 (es la evoulucion de Spec1). Con ese framework se están implementando todas las herrramientas de programacion dentro de Pharo 9 (en desarrollo).
 
@@ -18,7 +18,7 @@ Estas herramientas suelen guardar/exportar las espcificaciones como archivos xml
  
 En este proyecto consiste en desarrollar en PharoSmalltalk una herramienta que lea el diseño de ventanas (XML o JSON) y genere el código necesario para mostrarlo con Spec2. 
 
-### Tareas realizadas
+## Tareas realizadas
 
 Para leer el diseño de la ventana exportado por QTDesigner utilizo `XMLDOMParser`
 ``` smalltalk
@@ -150,7 +150,7 @@ Por último se armó un repositorio público en  [Github](https://github.com/gas
 > Para poder descargar alguno de los ejemplos en el Readme , haga click derecho y click en "Guardar enlace como.." , elegís el destino para guardarlo y ya podes utilizarlo cuando instales el proyecto en Pharo.
 
 
-### Conclusiones
+## Conclusiones
 A pesar de las complicacion de que en Spec 2 todavía sigue en desarrollo y muchas cosas no están terminadas se pudo lograr con los objetivos planteados. Me quedará pendiente continuar con el trabajo y poder ir acomodando los detalles que se plantearon.
 
 Poder trabajar con ventanas y entender como funcionan fue una experiencia muy gratificante ya que pude aprender mucho sobre Pharo en general y poder comprender más acerca de la importancia en haber trabajado con esto. 
