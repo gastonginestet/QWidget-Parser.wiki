@@ -18,6 +18,8 @@ Estas herramientas suelen guardar/exportar las especificaciones como archivos xm
  
 En este proyecto consiste en desarrollar en Pharo Smalltalk una herramienta que lea el diseño de ventanas (XML o JSON) y genere el código necesario para mostrarlo con Spec2. 
 
+***
+
 ## Tareas realizadas
 
 Para leer el diseño de la ventana exportado por QTDesigner se utiliza `XMLDOMParser`
@@ -149,6 +151,18 @@ En initializePresenters se representa "ToolButton" de esta forma
 Por último se armó un repositorio público en  [Github](https://github.com/gastonginestet/QWidget-Parser) y dejé armado un Baseline y un Readme para el que requiera hacer pruebas con opción también de poder descargar ejemplos para analizar.
 > Para poder descargar alguno de los ejemplos en el Readme , haga click derecho y click en "Guardar enlace como.." , elegís el destino para guardarlo y ya podes utilizarlo cuando instales el proyecto en Pharo.
 
+### Elementos soportados de QTDesigner en Spec 2 / Pharo
+* **QWidget** _(es el elemento base que se inizializa en QTDesigner)_
+* **QCheckBox**
+* **QLineEdit**
+* **QListView**
+* **QPlainTextEdit**
+* **QPushButton**
+* **QRadioButton**
+* **QTreeView**
+* _NullWidget_ _→ destinado para los que no estén soportados en Spec 2_
+
+***
 
 ## Conclusiones
 A pesar del inconveniente de que en Spec 2 todavía sigue en desarrollo y muchas cosas no están terminadas se pudo lograr con los objetivos planteados. Me quedará pendiente continuar con el trabajo y poder ir acomodando los detalles que se plantearon.
