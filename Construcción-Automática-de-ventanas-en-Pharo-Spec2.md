@@ -66,9 +66,8 @@ Desde QTDesigner a Spec 2 , como tendría que visualizarse
 Entonces gracias al patrón Builder
 De esa clase `QWidget` y cada subclase que hereda cada uno tiene su diferente forma de representarse en Spec 2 como si fuera un objeto que hereda de `SpPresenter` y el objeto que  antes actuaba de visitante , ahora dirige la construcción . Concatenando strings logré crear cada uno de los elementos correspondientes.
 
-> Aclaración: Como Spec 2 sigue en desarrollo , no se pudo ubicar bien los elementos.
 
-En este [video](https://www.youtube.com/watch?v=KWZQ9VLBwdQ&feature=youtu.be&ab_channel=Gast%C3%B3nGinestet) se muestra el resultado buscado.
+En este [video](https://www.youtube.com/watch?v=zjKsiWRGVAk&feature=youtu.be&ab_channel=Gast%C3%B3nGinestet) se muestra el resultado buscado.
 
 
 Como se puede apreciar en el video se crea un paquete nuevo en Pharo que se llama `QWidget-Build` donde contiene la clase `SpWidgetTreeAndList` (el nombre puede variar según el nombre que tenga la ventana principal , en este caso el nombre de la ventana principal es `TreeAndList` y se le agrega antes `SpWidget` .
@@ -137,8 +136,8 @@ Acá vemos que debajo del RadioButton se encuentra un “ToolButton”
 
 Vemos como queda en Spec 2..
 
-![image](https://user-images.githubusercontent.com/34010465/100465169-9f003b00-30ad-11eb-9fa4-3875a7745881.png)
-> Aclaración: Como Spec 2 sigue en desarrollo , no se pudo ubicar bien los elementos.
+![image](https://user-images.githubusercontent.com/34010465/101186727-3b888700-3632-11eb-989f-f089858d76ba.png)
+
 
 En initializePresenters se representa "ToolButton" de esta forma
 
