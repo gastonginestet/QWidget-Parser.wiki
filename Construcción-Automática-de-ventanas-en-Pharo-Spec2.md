@@ -69,6 +69,9 @@ De esa clase `QWidget` y cada subclase que hereda cada uno tiene su diferente fo
 
 En este [video](https://www.youtube.com/watch?v=zjKsiWRGVAk&feature=youtu.be&ab_channel=Gast%C3%B3nGinestet) se muestra el resultado buscado.
 
+![Demo ](https://j.gifs.com/91VQDD.gif)
+
+
 
 Como se puede apreciar en el video se crea un paquete nuevo en Pharo que se llama `QWidget-Build` donde contiene la clase `SpWidgetTreeAndList` (el nombre puede variar según el nombre que tenga la ventana principal , en este caso el nombre de la ventana principal es `TreeAndList` y se le agrega antes `SpWidget` .
 Esta clase hereda de `SpPresenter` y por cada widget que contenga, crea su respectiva variable de instancia
