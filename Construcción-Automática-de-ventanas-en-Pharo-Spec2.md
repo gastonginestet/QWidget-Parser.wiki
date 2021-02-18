@@ -12,7 +12,7 @@ Alumno: Gastón Ginestet
  
 En Pharo existe un framework para construir ventanas que se llama Spec2 (es la evolución de Spec1). Con este framework se están implementando todas las herramientas de programación dentro de Pharo 9 (en desarrollo).
 
-En [Spec 2](http://files.pharo.org/conferences/2019PharoDays/02%20Spec.pdf) (como en Spec1) no hay un editor de ventanas sino que se especifican con métodos de clase que construyen la vista. Por lo tanto , realizar una herramienta visual de especificacion de ventanas es un trabajo duro y tedioso y sobre todo más sabiendo que existen editores muy buenos como por ejemplo [Qt Designer](https://build-system.fman.io/qt-designer-download) o [WxSmith](http://wiki.codeblocks.org/index.php/WxSmith_tutorials) (que es parte de Code::Blocks), también hay otras aplicaciones para dibujar "wire frames".
+En [Spec 2](http://files.pharo.org/conferences/2019PharoDays/02%20Spec.pdf) (como en Spec1) no hay un editor de ventanas sino que se especifican con métodos de clase que construyen la vista. Por lo tanto , realizar una herramienta visual de especificación de ventanas es un trabajo duro y tedioso y sobre todo más sabiendo que existen editores muy buenos como por ejemplo [Qt Designer](https://build-system.fman.io/qt-designer-download) o [WxSmith](http://wiki.codeblocks.org/index.php/WxSmith_tutorials) (que es parte de Code::Blocks), también hay otras aplicaciones para dibujar "Wire Frames".
 
 Estas herramientas suelen guardar/exportar las especificaciones como archivos xml o json.
  
@@ -22,7 +22,7 @@ En este proyecto consiste en desarrollar en Pharo Smalltalk una herramienta que 
 
 ## Tareas realizadas
 
-Para leer el diseño de la ventana exportado por QTDesigner se utiliza `XMLDOMParser`
+Para leer el diseño de la ventana exportado por QTDesigner se utiliza [XMLParser](https://github.com/pharo-contributions/XML-XMLParser)
 ``` smalltalk
 XMLDOMParser parseFileNamed: 'C:\...\Ejemplos QT Designer/TreeAndList.ui'.
 ```
