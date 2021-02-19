@@ -174,5 +174,4 @@ Poder trabajar con ventanas y entender como funcionan fue una experiencia muy gr
 
 Lo mismo aplicado para los conceptos aprendidos en esta materia. Poder entender acerca de lo que es un Framework (Spec 2) , poder estudiar y aplicar los patrones y poder refactorizar el código dejándolo un poco más claro y más legible.
   
-No quiero dejar de mencionar lo importante que es trabajar en un proyecto por mi cuenta, estoy agradecido por la oportunidad que me dieron y poder haber desarrollado en algo que me interesa para una materia. 
-[https://lucid.app/lucidchart/e4c6866a-25cf-4e3d-935c-af83d75acdb9/view?page=0_0#?folder_id=home&browser=icon](https://lucid.app/lucidchart/e4c6866a-25cf-4e3d-935c-af83d75acdb9/view?page=0_0#?folder_id=home&browser=icon)
+No quiero dejar de mencionar lo importante que es trabajar en un proyecto por mi cuenta, estoy agradecido por la oportunidad que me dieron y poder haber desarrollado en algo que me interesa para una materia.
