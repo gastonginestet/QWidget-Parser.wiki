@@ -65,8 +65,7 @@ Bien , ahora que tengo los elementos y sus propiedades de alguna forma quiero di
 Desde QTDesigner a Spec 2 , como tendría que visualizarse
 
 
-Entonces gracias al patrón Builder
-De esa clase `QWidget` y cada subclase que hereda cada uno tiene su diferente forma de representarse en Spec 2 como si fuera un objeto que hereda de `SpPresenter` y el objeto que  antes actuaba de visitante , ahora dirige la construcción . Concatenando strings logré crear cada uno de los elementos correspondientes.
+Entonces gracias al patrón Builder, de esa clase `QWidget` y cada subclase que hereda cada uno tiene su diferente forma de representarse en Spec 2 como si fuera un objeto que hereda de `SpPresenter` y el objeto que  antes actuaba de visitante , ahora dirige la construcción . Concatenando strings logré crear cada uno de los elementos correspondientes.
 
 
 En este [video](https://www.youtube.com/watch?v=zjKsiWRGVAk&feature=youtu.be&ab_channel=Gast%C3%B3nGinestet) se muestra el resultado buscado.
